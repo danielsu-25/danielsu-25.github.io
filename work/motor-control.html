@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" class="framed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beam-Transport Cart · Daniel Su</title>
+<meta name="description" content="A motorized cart that carries a 12 × 1 in aluminium beam over a 20 ft round trip in minimum time.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.mode=t}catch(e){}</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Daniel Su, home"><svg viewBox="0 0 68 106" aria-hidden="true"><rect x="2.25" y="2.25" width="63.5" height="63.5" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M23 20V48H31A14 14 0 0 0 31 20Z" fill="none" stroke="var(--red)" stroke-width="6"/><path d="M34 66V80" stroke="currentColor" stroke-width="4.5"/><path d="M31.75 78H36.25L52 102.5H16Z" fill="currentColor"/><path d="M0 104H68" stroke="currentColor" stroke-width="4.5"/></svg></a>
+    <span class="ver" role="img" aria-label="Version A"><small>VER</small>A</span>
+    <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="nav" id="site-nav" aria-label="Sections">
+      <a href="../index.html#about" data-z="01">About</a><a href="../index.html#now" data-z="02">Now</a><a href="../index.html#work" data-z="03" aria-current="page">Work</a><a href="../index.html#experience" data-z="04">Experience</a><a href="../index.html#contact" data-z="05">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark mode"><svg class="tsun" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="moon-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="17" cy="7.5" r="7" fill="#000"/></mask></defs><circle cx="12" cy="12" r="7.5" fill="currentColor" mask="url(#moon-bite)"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="crumb mono" aria-label="Breadcrumb"><a href="../index.html#work" data-z="03">Work</a><span aria-hidden="true">/</span><span aria-current="page">Beam-Transport Cart</span></nav>
+  <section class="p-hero">
+    <div>
+      <div class="mono">ME360 · Spring 2026</div>
+      <h1>Beam-Transport Cart</h1>
+      <p class="lede">A motorized cart that carries a 12 × 1 in aluminium beam over a 20 ft round trip in minimum time.</p>
+    </div>
+    <figure class="p-media"><video muted loop playsinline data-autoplay preload="none" poster="../assets/video/me360-motor-control-run.jpg" width="1280" height="720" aria-label="Beam-Transport Cart run"><source src="../assets/video/me360-motor-control-run.mp4" type="video/mp4"></video><figcaption class="mono">Timed run</figcaption></figure>
+  </section>
+  <div class="tblock mono"><div><span class="mono">Role</span><b>Modeling, controls and fabrication</b></div><div><span class="mono">Course</span><b>ME360, Boston University</b></div><div><span class="mono">Term</span><b>Spring 2026</b></div><div><span class="mono">Tools</span><b>SolidWorks Motion, Arduino</b></div></div>
+  <div class="p-results"><div class="big"><div><b>12.6 s</b><span>20 ft round trip</span></div><div><b>3.3 in</b><span>optimized wheel diameter</span></div><div><b>32.2 in/s²</b><span>estimated max acceleration</span></div></div></div>
+  <section class="p-body" aria-labelledby="goal-h"><h2 id="goal-h">The goal</h2><div><p>Move the beam out and back over 20 ft as fast as possible, while still stopping accurately at each end.</p></div></section>
+  <section class="p-body" aria-labelledby="did-h"><h2 id="did-h">What I did</h2><ul><li><b>Modeling.</b> Modeled the cart’s motion and dynamics in SolidWorks Motion Analysis, estimating a 32.2 in/s² maximum acceleration.</li><li><b>Motion profile.</b> Developed a trapezoidal velocity profile and used it to optimize the wheel diameter at 3.3 in.</li><li><b>Controls.</b> Wrote the Arduino motor control to balance acceleration, speed and stopping accuracy.</li><li><b>Fabrication.</b> Fabricated custom axle mounts.</li></ul></section>
+  <section class="p-body" aria-labelledby="res-h"><h2 id="res-h">Results</h2><ul><li>Completed the 20 ft round trip in <b>12.6 seconds</b> after repeated testing and control refinement.</li><li>Completed the bonus 6 ft round trip with accurate acceleration, deceleration and stopping.</li></ul></section>
+  <section aria-label="Figures"><div class="figs"><figure class=""><img src="../assets/img/motor-control-fabrication.webp" alt="Fabricating the cart&#x27;s axle mounts" width="454" height="605" loading="lazy"><figcaption class="mono">Fig. 1 · Fabrication process</figcaption></figure><figure class=""><img src="../assets/img/motor-control-cart.webp" alt="Final cart carrying the aluminium beam" width="304" height="317" loading="lazy"><figcaption class="mono">Fig. 2 · Final assembly of cart and bar</figcaption></figure></div></section>
+  <nav class="pager" aria-label="More projects">
+    <a href="split-chance.html"><span class="mono">Previous</span><b>Split Chance</b></a>
+    <a href="reverse-bowling.html"><span class="mono">Next</span><b>Reverse Bowling</b></a>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">  <div class="wrap tb-foot">    <div class="tbf-rev mono"><span>Rev</span><b>A</b><span>Initial release</span><span>Dec 2026</span></div><div class="tbf tbf-logo" aria-hidden="true"><svg viewBox="0 0 68 106" aria-hidden="true"><rect x="2.25" y="2.25" width="63.5" height="63.5" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M23 20V48H31A14 14 0 0 0 31 20Z" fill="none" stroke="var(--red)" stroke-width="6"/><path d="M34 66V80" stroke="currentColor" stroke-width="4.5"/><path d="M31.75 78H36.25L52 102.5H16Z" fill="currentColor"/><path d="M0 104H68" stroke="currentColor" stroke-width="4.5"/></svg></div><div class="tbf"><span class="mono">Drawn by</span><b>Daniel Su</b></div><div class="tbf"><span class="mono">Based in</span><b>Boston, MA</b></div>    <a class="tbf" href="https://www.linkedin.com/in/danielwsu" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>in/danielwsu ↗</b></a>    <a class="tbf" href="mailto:daniel25.su@gmail.com"><span class="mono">Email</span><b>daniel25.su@gmail.com</b></a>    <a class="tbf" href="#top"><span class="mono">Sheet 1 of 1</span><b>Back to top ↑</b></a><div class="tbf-notes mono"><span>Units: in · Scale 1:1 · Do not scale drawing</span><svg class="proj" viewBox="0 0 70 30" role="img" aria-label="Third-angle projection"><path d="M5 5L30 10V20L5 25Z"/><path class="cl" d="M1 15H34M42 15H68M55 2V28"/><circle cx="55" cy="15" r="10"/><circle cx="55" cy="15" r="5"/></svg></div>  </div></footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" class="framed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split Chance · Daniel Su</title>
+<meta name="description" content="A low-cost, two-piece HDPE dice shaker for tabletop games and people with limited hand mobility, produced in BU’s Automated Design &amp; Manufacturing Lab with CNC machining and robotic assembly.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.mode=t}catch(e){}</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Daniel Su, home"><svg viewBox="0 0 68 106" aria-hidden="true"><rect x="2.25" y="2.25" width="63.5" height="63.5" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M23 20V48H31A14 14 0 0 0 31 20Z" fill="none" stroke="var(--red)" stroke-width="6"/><path d="M34 66V80" stroke="currentColor" stroke-width="4.5"/><path d="M31.75 78H36.25L52 102.5H16Z" fill="currentColor"/><path d="M0 104H68" stroke="currentColor" stroke-width="4.5"/></svg></a>
+    <span class="ver" role="img" aria-label="Version A"><small>VER</small>A</span>
+    <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="nav" id="site-nav" aria-label="Sections">
+      <a href="../index.html#about" data-z="01">About</a><a href="../index.html#now" data-z="02">Now</a><a href="../index.html#work" data-z="03" aria-current="page">Work</a><a href="../index.html#experience" data-z="04">Experience</a><a href="../index.html#contact" data-z="05">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark mode"><svg class="tsun" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="moon-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="17" cy="7.5" r="7" fill="#000"/></mask></defs><circle cx="12" cy="12" r="7.5" fill="currentColor" mask="url(#moon-bite)"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="crumb mono" aria-label="Breadcrumb"><a href="../index.html#work" data-z="03">Work</a><span aria-hidden="true">/</span><span aria-current="page">Split Chance</span></nav>
+  <section class="p-hero">
+    <div>
+      <div class="mono">ME345 · Fall 2025</div>
+      <h1>Split Chance</h1>
+      <p class="lede">A low-cost, two-piece HDPE dice shaker for tabletop games and people with limited hand mobility, produced in BU’s Automated Design & Manufacturing Lab with CNC machining and robotic assembly.</p>
+    </div>
+    <figure class="p-media"><video muted loop playsinline data-autoplay preload="none" poster="../assets/video/splitchance-adml-run.jpg" width="1280" height="720" aria-label="Split Chance production run, 2x speed"><source src="../assets/video/splitchance-adml-run.mp4" type="video/mp4"></video><figcaption class="mono">ADML production run, shown at 2× speed</figcaption></figure>
+  </section>
+  <div class="tblock mono"><div><span class="mono">Role</span><b>Automation workflow and scheduling</b></div><div><span class="mono">Course</span><b>ME345, Boston University</b></div><div><span class="mono">Term</span><b>Fall 2025</b></div><div><span class="mono">Tools</span><b>BUMES, CNC mill, robotic assembly</b></div></div>
+  <div class="p-results"><div class="big"><div><b>7.1/h</b><span>maximum throughput (7.096 parts per hour)</span></div><div><b>1.58</b><span>minimum steady-state work in progress</span></div><div><b>$8.97</b><span>material cost per unit</span></div></div></div>
+  <section class="p-body" aria-labelledby="goal-h"><h2 id="goal-h">The goal</h2><div><p>Design a fully manual, low-cost dice shaker with separated dice chambers and a viewing window, then manufacture it in an automated cell where CNC machining and robotic assembly run without overlapping in key production stages.</p></div></section>
+  <section class="p-body" aria-labelledby="did-h"><h2 id="did-h">What I did</h2><ul><li><b>Workflow.</b> Designed and implemented the automated manufacturing workflow in the Boston University Manufacturing Execution System (BUMES), integrating CNC machining and robotic assembly.</li><li><b>Control code.</b> Coded and executed the BUMES control code for manufacturing, assembly and sequencing across 4 consecutive production runs, with no overlap in key production stages.</li><li><b>Scheduling.</b> Built a custom scheduling table to reduce work in process and maximize throughput while reducing cycle time.</li></ul></section>
+  <section class="p-body" aria-labelledby="res-h"><h2 id="res-h">Results</h2><ul><li>Maximum throughput of <b>7.096 parts/hour</b>; measured throughput was <b>4.18 parts/hour</b>, limited by assembly idle time.</li><li>Minimum steady-state WIP of <b>1.58 parts</b> with a cycle time of <b>0.222 hours</b>.</li><li>Material cost of <b>$8.97 per unit</b>.</li></ul></section>
+  <section aria-label="Figures"><div class="figs"><figure class="print"><img src="../assets/img/splitchance-cad.webp" alt="Split Chance CAD: two-piece body with dice chambers" width="480" height="384" loading="lazy"><figcaption class="mono">Fig. 1 · 3D model of the assembly with dice</figcaption></figure><figure class="print"><img src="../assets/img/splitchance-adml-layout.webp" alt="ADML lab layout and manufacturing strategy diagram" width="315" height="238" loading="lazy"><figcaption class="mono">Fig. 2 · ADML manufacturing strategy</figcaption></figure><figure class=""><img src="../assets/img/splitchance-machined.webp" alt="Fully machined HDPE Split Chance parts" width="454" height="605" loading="lazy"><figcaption class="mono">Fig. 3 · Fully machined final product</figcaption></figure></div></section>
+  <nav class="pager" aria-label="More projects">
+    <a href="busbot.html"><span class="mono">Previous</span><b>BusBot</b></a>
+    <a href="motor-control.html"><span class="mono">Next</span><b>Beam-Transport Cart</b></a>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">  <div class="wrap tb-foot">    <div class="tbf-rev mono"><span>Rev</span><b>A</b><span>Initial release</span><span>Dec 2026</span></div><div class="tbf tbf-logo" aria-hidden="true"><svg viewBox="0 0 68 106" aria-hidden="true"><rect x="2.25" y="2.25" width="63.5" height="63.5" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M23 20V48H31A14 14 0 0 0 31 20Z" fill="none" stroke="var(--red)" stroke-width="6"/><path d="M34 66V80" stroke="currentColor" stroke-width="4.5"/><path d="M31.75 78H36.25L52 102.5H16Z" fill="currentColor"/><path d="M0 104H68" stroke="currentColor" stroke-width="4.5"/></svg></div><div class="tbf"><span class="mono">Drawn by</span><b>Daniel Su</b></div><div class="tbf"><span class="mono">Based in</span><b>Boston, MA</b></div>    <a class="tbf" href="https://www.linkedin.com/in/danielwsu" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>in/danielwsu ↗</b></a>    <a class="tbf" href="mailto:daniel25.su@gmail.com"><span class="mono">Email</span><b>daniel25.su@gmail.com</b></a>    <a class="tbf" href="#top"><span class="mono">Sheet 1 of 1</span><b>Back to top ↑</b></a><div class="tbf-notes mono"><span>Units: in · Scale 1:1 · Do not scale drawing</span><svg class="proj" viewBox="0 0 70 30" role="img" aria-label="Third-angle projection"><path d="M5 5L30 10V20L5 25Z"/><path class="cl" d="M1 15H34M42 15H68M55 2V28"/><circle cx="55" cy="15" r="10"/><circle cx="55" cy="15" r="5"/></svg></div>  </div></footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

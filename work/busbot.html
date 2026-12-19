@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="framed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BusBot · Daniel Su</title>
+<meta name="description" content="An autonomous dish-collection robot for campus dining. I designed and built the chassis and drivetrain, from CAD to load test.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/ibm-plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.mode=t}catch(e){}</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Daniel Su, home"><svg viewBox="0 0 68 106" aria-hidden="true"><rect x="2.25" y="2.25" width="63.5" height="63.5" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M23 20V48H31A14 14 0 0 0 31 20Z" fill="none" stroke="var(--red)" stroke-width="6"/><path d="M34 66V80" stroke="currentColor" stroke-width="4.5"/><path d="M31.75 78H36.25L52 102.5H16Z" fill="currentColor"/><path d="M0 104H68" stroke="currentColor" stroke-width="4.5"/></svg></a>
+    <span class="ver" role="img" aria-label="Version A"><small>VER</small>A</span>
+    <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <nav class="nav" id="site-nav" aria-label="Sections">
+      <a href="../index.html#about" data-z="01">About</a><a href="../index.html#now" data-z="02">Now</a><a href="../index.html#work" data-z="03" aria-current="page">Work</a><a href="../index.html#experience" data-z="04">Experience</a><a href="../index.html#contact" data-z="05">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark mode"><svg class="tsun" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="moon-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="17" cy="7.5" r="7" fill="#000"/></mask></defs><circle cx="12" cy="12" r="7.5" fill="currentColor" mask="url(#moon-bite)"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <nav class="crumb mono" aria-label="Breadcrumb"><a href="../index.html#work" data-z="03">Work</a><span aria-hidden="true">/</span><span aria-current="page">BusBot</span></nav>
+  <section class="p-hero">
+    <div>
+      <div class="mono">EC463 senior design · Fall 2026 · in progress</div>
+      <h1>BusBot</h1>
+      <p class="lede">An autonomous dish-collection robot for campus dining. I designed and built the chassis and drivetrain, from CAD to load test.</p>
+    </div>
+    <figure class="p-media"><video controls playsinline preload="none" poster="../assets/video/busbot-promo.jpg" width="832" height="464" aria-label="BusBot promo video"><source src="../assets/video/busbot-promo.mp4" type="video/mp4"></video><figcaption class="mono">BusBot promo video</figcaption></figure>
+  </section>
+  <div class="tblock mono"><div><span class="mono">Role</span><b>Chassis and drivetrain design</b></div><div><span class="mono">Course</span><b>EC463, Boston University</b></div><div><span class="mono">Term</span><b>Fall 2026</b></div><div><span class="mono">Tools</span><b>Onshape, ESP-IDF, hacksaw</b></div></div>
+  <div class="p-results"><div class="big"><div><b>180 lb</b><span>static load test, no visible deformation</span></div><div><b>0.5 m/s</b><span>rated speed</span></div><div><b>3895.9</b><span>encoder counts per output revolution</span></div></div></div>
+  <section class="p-body" aria-labelledby="goal-h"><h2 id="goal-h">The goal</h2><div><p>BusBot streamlines the dish-return process in campus dining. The platform had to be structurally rigid and modular, carry about 80 lb fully loaded (a 78.5 lb weight budget, including about 34 lb of dishes, utensils, waste and bins), and support autonomous navigation.</p></div></section>
+  <section class="p-body" aria-labelledby="did-h"><h2 id="did-h">What I did</h2><ul><li><b>Frame.</b> Designed an 18 × 22 in differential-drive chassis (40 in tall overall) in Onshape, building 5+ iterative assemblies to refine layout, clearances and component fit before fabrication.</li><li><b>Drivetrain.</b> Analyzed and sourced the motors, wheels, pulleys and belts: two goBILDA 5304 Saturn planetary gearmotors (24 V brushed DC, 139:1) driving 192 × 72 mm ServoCity Wasteland wheels through custom 44-tooth pulleys and 25 mm HTD timing belts, on 12 mm REX axles in flange-mount pillow blocks, plus four swivel casters.</li><li><b>Mounting.</b> Designed 4 custom mounts to fix the drivetrain to the 1 in 6063-T6 aluminium T-slot frame (22 extrusions cut to 18, 20 and 22 in), and specified the fasteners for every joint (180+ screws in the frame alone).</li><li><b>Build.</b> Ordered the components and assembled the full chassis from the CAD model, all for under $750.</li><li><b>Encoders.</b> Characterized the gearmotor encoder output and converted it to distance on an ESP32-S3.</li><li><b>Test plan.</b> Wrote the actuation subsystem test plan, tracing motor requirements to system requirements, with encoder-count and no-load speed tests run on ESP-IDF.</li></ul></section>
+  <section class="p-body" aria-labelledby="res-h"><h2 id="res-h">Results</h2><ul><li>Beam-element model of the frame: about <b>0.05 mm sag</b> and <b>1.5 MPa</b> bending stress.</li><li>Static load test at <b>180 lb</b> with no visible deformation or loss of support.</li><li>Near-perfect linear actuation with no hitching, driving forwards, backwards and turning.</li></ul></section>
+  <section aria-label="Figures"><div class="figs"><figure class="wide dwg"><div class="dwg-row">   <svg viewBox="-70 -45 800 880" role="img" aria-labelledby="dt">
+    <title id="dt">BusBot chassis, top view: 1 in T-slot frame over the belt drives and casters, with the custom motor and wheel mounts, planetary gearmotors and 192 mm wheels on top</title>
+    <path class="s pf d" pathLength="1" d="M57 77H73V113H57Z"/>
+    <path class="s pf d" pathLength="1" d="M532 77H548V113H532Z"/>
+    <path class="s pf d" pathLength="1" d="M57 617H73V653H57Z"/>
+    <path class="s pf d" pathLength="1" d="M532 617H548V653H532Z"/>
+    <path class="s belt d" pathLength="1" d="M380 202H390V318H380ZM214 406H224V520H214Z"/>
+    <path class="s pul d" pathLength="1" d="M368 122H402V202H368ZM200 520H238V606H200Z"/>
+    <path class="s pul d" pathLength="1" d="M202 318H240V406H202ZM366 318H404V406H366Z"/>
+    <path class="s pf d" pathLength="1" d="M151 148H226A6 6 0 0 1 232 154V188A6 6 0 0 1 226 194H151A6 6 0 0 1 145 188V154A6 6 0 0 1 151 148ZM232 156H290V186H232Z"/>
+    <path class="s pf d" pathLength="1" d="M378 530H454A6 6 0 0 1 460 536V578A6 6 0 0 1 454 584H378A6 6 0 0 1 372 578V536A6 6 0 0 1 378 530ZM318 538H372V572H318Z"/>
+    <path class="s pf d" pathLength="1" d="M22 15H585V712H22ZM55 48H178V205H55ZM55 228H178V500H55ZM55 525H178V680H55ZM198 48H285V205H198ZM198 228H285V500H198ZM198 525H285V680H198ZM318 48H405V205H318ZM318 228H405V500H318ZM318 525H405V680H318ZM425 48H555V205H425ZM425 228H555V500H425ZM425 525H555V680H425Z" fill-rule="evenodd"/>
+    <path class="s r pf d" pathLength="1" d="M12 272H62V458H12ZM545 272H598V458H545Z"/>
+    <path class="s pf d" pathLength="1" d="M65 270A22 22 0 0 1 87 248H133A22 22 0 0 1 155 270V448A22 22 0 0 1 133 470H87A22 22 0 0 1 65 448ZM452 270A22 22 0 0 1 474 248H522A22 22 0 0 1 544 270V448A22 22 0 0 1 522 470H474A22 22 0 0 1 452 448Z"/>
+    <path class="s h d" pathLength="1" d="M78 270H142M78 300H142M78 330H142M78 360H142M78 390H142M78 420H142M78 450H142M465 270H531M465 300H531M465 330H531M465 360H531M465 390H531M465 420H531M465 450H531"/>
+    <path class="s r pf d" pathLength="1" d="M160 305H200V440H160ZM405 305H445V440H405Z"/>
+    <path class="s r pf d" pathLength="1" d="M290 138H365V228H290Z"/>
+    <path class="s r pf d" pathLength="1" d="M240 500H318V580H240Z"/>
+    <g class="f">
+     <path class="s h" d="M22 -2V-30M585 -2V-30"/><path class="s h" d="M22 -20H585"/>
+     <path d="M22 -20l12 -5v10zM585 -20l-12 -5v10z" fill="var(--mute)"/>
+     <rect x="263" y="-34" width="80" height="26" fill="var(--paper)"/><text x="303" y="-15" text-anchor="middle" class="ink">18 in</text>
+     <path class="s h" d="M5 15H-40M5 712H-40"/><path class="s h" d="M-30 15V712"/>
+     <path d="M-30 15l-5 12h10zM-30 712l-5 -12h10z" fill="var(--mute)"/>
+     <rect x="-46" y="340" width="32" height="40" fill="var(--paper)"/><text transform="translate(-24 364) rotate(-90)" text-anchor="middle" class="ink">22 in</text>
+    </g>
+    <g class="f">
+     <path class="s h" d="M340 160L690 -20"/><circle class="bl" cx="690" cy="-20" r="18"/><text class="bt" x="690" y="-20">1</text>
+     <path class="s h" d="M598 330L690 230"/><circle class="bl" cx="690" cy="230" r="18"/><text class="bt" x="690" y="230">2</text>
+     <path class="s h" d="M390 262L690 330"/><circle class="bl" cx="690" cy="330" r="18"/><text class="bt" x="690" y="330">4</text>
+     <path class="s h" d="M404 380L690 430"/><circle class="bl" cx="690" cy="430" r="18"/><text class="bt" x="690" y="430">3</text>
+     <path class="s h" d="M460 560L690 620"/><circle class="bl" cx="690" cy="620" r="18"/><text class="bt" x="690" y="620">8</text>
+     <path class="s h" d="M500 470L520 790"/><circle class="bl" cx="520" cy="790" r="18"/><text class="bt" x="520" y="790">5</text>
+     <path class="s h" d="M300 712L250 790"/><circle class="bl" cx="250" cy="790" r="18"/><text class="bt" x="250" y="790">7</text>
+     <path class="s h" d="M57 645L-35 790"/><circle class="bl" cx="-35" cy="790" r="18"/><text class="bt" x="-35" y="790">6</text>
+    </g>
+   </svg>
+<ol class="key dwg-key mono" aria-label="Part balloons"><li><span data-n="1">Custom motor mount</span></li><li><span data-n="2">Custom wheel mount</span></li><li><span data-n="3">44T pulley</span></li><li><span data-n="4">HTD timing belt</span></li><li><span data-n="5">192 mm drive wheel</span></li><li><span data-n="6">Swivel caster</span></li><li><span data-n="7">1 in T-slot frame</span></li><li><span data-n="8">Saturn gearmotor, 139:1</span></li></ol></div><figcaption class="mono">Fig. 1 · Chassis top view</figcaption></figure><figure class="print wide cad"><img src="../assets/img/busbot-chassis-iso-cad.webp" alt="BusBot chassis and drivetrain CAD assembly in Onshape, isometric view" width="880" height="580" loading="lazy"><figcaption class="mono">Fig. 2 · Overall CAD assembly</figcaption></figure><figure class="print"><img src="../assets/img/busbot-drivetrain-cad.webp" alt="Motor CAD: gearmotor, custom motor mount and pulley on the wheel axle" width="1100" height="579" loading="lazy"><figcaption class="mono">Fig. 3 · Motor CAD assembly</figcaption></figure><figure class="print"><img src="../assets/img/busbot-wheel-cad.webp" alt="Wheel assembly CAD with pulley and mounting brackets" width="793" height="723" loading="lazy"><figcaption class="mono">Fig. 4 · Wheel and pulley assembly CAD</figcaption></figure><figure class=""><img src="../assets/img/busbot-assembled.webp" alt="Assembled BusBot drivetrain on the bench" width="341" height="454" loading="lazy"><figcaption class="mono">Fig. 5 · Assembled drivetrain</figcaption></figure></div></section>
+  <nav class="pager" aria-label="More projects">
+    <a href="instrumentation.html"><span class="mono">Previous</span><b>Instrumentation Project</b></a>
+    <a href="split-chance.html"><span class="mono">Next</span><b>Split Chance</b></a>
+  </nav>
+</div>
+</main>
+<footer class="site-footer">  <div class="wrap tb-foot">    <div class="tbf-rev mono"><span>Rev</span><b>A</b><span>Initial release</span><span>Dec 2026</span></div><div class="tbf tbf-logo" aria-hidden="true"><svg viewBox="0 0 68 106" aria-hidden="true"><rect x="2.25" y="2.25" width="63.5" height="63.5" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M23 20V48H31A14 14 0 0 0 31 20Z" fill="none" stroke="var(--red)" stroke-width="6"/><path d="M34 66V80" stroke="currentColor" stroke-width="4.5"/><path d="M31.75 78H36.25L52 102.5H16Z" fill="currentColor"/><path d="M0 104H68" stroke="currentColor" stroke-width="4.5"/></svg></div><div class="tbf"><span class="mono">Drawn by</span><b>Daniel Su</b></div><div class="tbf"><span class="mono">Based in</span><b>Boston, MA</b></div>    <a class="tbf" href="https://www.linkedin.com/in/danielwsu" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>in/danielwsu ↗</b></a>    <a class="tbf" href="mailto:daniel25.su@gmail.com"><span class="mono">Email</span><b>daniel25.su@gmail.com</b></a>    <a class="tbf" href="#top"><span class="mono">Sheet 1 of 1</span><b>Back to top ↑</b></a><div class="tbf-notes mono"><span>Units: in · Scale 1:1 · Do not scale drawing</span><svg class="proj" viewBox="0 0 70 30" role="img" aria-label="Third-angle projection"><path d="M5 5L30 10V20L5 25Z"/><path class="cl" d="M1 15H34M42 15H68M55 2V28"/><circle cx="55" cy="15" r="10"/><circle cx="55" cy="15" r="5"/></svg></div>  </div></footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>
