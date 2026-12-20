@@ -846,3 +846,20 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .lb-close{position:absolute;top:6px;right:6px;width:36px;height:36px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .lb-close:hover{background:var(--red);color:#fff;border-color:var(--red)}
 .lightbox img{width:calc(min(96vw,1600px) - 26px);height:calc(94vh - 70px);max-width:none;max-height:none;object-fit:contain;background:none}
+/* theme toggle: sun has rays; going dark they spin in and shrink away while the disc grows into the moon */
+#theme-toggle .tsun{overflow:visible}
+#theme-toggle .tsun .rays,#theme-toggle .tsun .core{transform-box:view-box;transform-origin:12px 12px;transition:transform .5s var(--ease),opacity .4s var(--ease)}
+#theme-toggle .tsun .core{transform:scale(.68)}
+@media(prefers-color-scheme:dark){:root:not([data-mode=light]) #theme-toggle .tsun .rays{transform:rotate(90deg) scale(.4);opacity:0}:root:not([data-mode=light]) #theme-toggle .tsun .core{transform:none}}
+:root[data-mode=dark] #theme-toggle .tsun .rays{transform:rotate(90deg) scale(.4);opacity:0}
+:root[data-mode=dark] #theme-toggle .tsun .core{transform:none}
+:root[data-mode=light] #theme-toggle .tsun .rays{transform:none;opacity:1}
+:root[data-mode=light] #theme-toggle .tsun .core{transform:scale(.68)}
+@media(prefers-reduced-motion:reduce){#theme-toggle .tsun .rays,#theme-toggle .tsun .core{transition:none}}
+/* BusBot sheet: text on the left, hero on the right (his ask) */
+@media(min-width:941px){
+  .sheet{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .sheet>.spec{order:1}
+  .sheet>.sheet-vis{order:2;border-right:0;border-left:1px solid var(--line)}
+}
+.card-link[href="work/busbot.html"]{color:var(--red);font-weight:600}
