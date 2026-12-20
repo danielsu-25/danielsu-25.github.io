@@ -165,7 +165,7 @@
   const wrap = document.querySelector('.site-header .wrap');
   if (!main) return;
   const G = 40;
-  const lists = [...document.querySelectorAll('#experience .timeline, #experience .lead ul')];
+  const lists = [...document.querySelectorAll('#experience .timeline')];
   const fit = () => {
     const desk = matchMedia('(min-width:801px)').matches;
     const gx = desk && wrap ? wrap.getBoundingClientRect().left - main.getBoundingClientRect().left : 0;

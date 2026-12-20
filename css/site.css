@@ -778,3 +778,17 @@ a.tbf:hover b{color:var(--red)}
 .lead li>.mono{color:var(--red)}
 @media(max-width:760px){.lead-chart .lead-head{display:none}}
 @media(max-width:760px){.logo-line{height:64px;margin:10px 0 6px}.line-um{width:123px}.line-gd{width:126px}.line-tamuk{width:184px}}
+/* Dec 20: gears only in Experience, scattered inside each row */
+@media(min-width:1200px){.exp-deco{display:block;overflow:hidden}}
+.exp-gear{position:absolute;max-height:none}
+/* Leadership chart in a paper block, with datum G */
+.lead{position:relative}
+.lead ul.lead-chart{background:var(--paper);border:1px solid var(--line);padding:0 24px}
+.lead ul.lead-chart>li:last-child{border-bottom:0}
+.lead .lead-datum{top:100%}
+/* datums hang from the OUTER edge of each block's 1px border */
+.datum.d-bottom{top:calc(100% + 1px)}
+.datum.d-top{bottom:calc(100% + 1px)}
+.lead .datum.lead-datum{top:100%}
+.lead ul.lead-chart>li{padding:12px 0;align-items:center}
+.lead ul.lead-chart{margin-top:0}
