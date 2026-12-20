@@ -829,3 +829,4 @@ a.tbf:hover b{color:var(--red)}
 @media(max-width:760px){.lead table.lead-chart{border-top:3px solid var(--red)}}
 .lead-chart thead th{color:light-dark(#fff,#121212)}
 .lead-chart thead th{background:color-mix(in srgb,var(--red) 14%,var(--paper));color:var(--red);border-color:var(--line)}
+.lead-chart thead th{background:color-mix(in srgb,var(--ink) 7%,var(--paper));color:var(--mute);border-color:var(--line)}
