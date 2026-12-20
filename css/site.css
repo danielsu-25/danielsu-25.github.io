@@ -832,3 +832,5 @@ a.tbf:hover b{color:var(--red)}
 .lead-chart thead th{background:color-mix(in srgb,var(--ink) 7%,var(--paper));color:var(--mute);border-color:var(--line)}
 /* nav jumps land each sheet flush under the top bar (64px tall) */
 html{scroll-padding-top:64px}
+/* hero gears sit higher (his ask, Dec 20) */
+.deco-hero{transform:translateY(-75%)}
