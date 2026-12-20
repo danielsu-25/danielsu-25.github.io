@@ -823,3 +823,8 @@ a.tbf:hover b{color:var(--red)}
 .lead-chart td.pos::before{display:none}
 .lead table.lead-chart{border-top:3px solid var(--red)}
 @media(max-width:760px){.lead-chart td.pos{padding-left:16px}.lead table.lead-chart{border-top:3px solid var(--red)}}
+/* Leadership header cells filled red (his call), replaces the top accent line */
+.lead table.lead-chart{border-top:1px solid var(--line)}
+.lead-chart thead th{background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:760px){.lead table.lead-chart{border-top:3px solid var(--red)}}
+.lead-chart thead th{color:light-dark(#fff,#121212)}
