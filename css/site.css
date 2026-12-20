@@ -792,3 +792,51 @@ a.tbf:hover b{color:var(--red)}
 .lead .datum.lead-datum{top:100%}
 .lead ul.lead-chart>li{padding:12px 0;align-items:center}
 .lead ul.lead-chart{margin-top:0}
+/* ---------- Experience timeline (Dec 20): line between dates and jobs, a balloon point per date ---------- */
+@media(min-width:1100px){
+  .timeline{border-top:0;position:relative}
+  .timeline>li{border-bottom:0}
+  .timeline>li::after{content:"";position:absolute;left:260px;right:0;bottom:0;height:1px;background:var(--line)}
+  .timeline>li:first-child::after{display:none}
+  .timeline>li:not(:last-child)::after{display:block}
+  .timeline>li:last-child::after{display:none}
+  .timeline>li::before{display:block;content:"";position:absolute;left:248px;width:2px;margin-left:-1px;top:0;bottom:0;height:auto;background:var(--ink)}
+  .timeline>li:first-child::before{top:calc(var(--s4) + 14px)}
+  .timeline>li:last-child::before{bottom:auto;height:calc(var(--s4) + 14px)}
+  .timeline .when{position:relative;text-align:right}
+  .timeline .when::after{content:"";position:absolute;right:-19px;top:5px;width:14px;height:14px;border-radius:50%;box-sizing:border-box;
+    border:2px solid var(--red);background:radial-gradient(circle,var(--red) 0 3px,var(--bg) 3.5px)}
+  .logo-line{margin-left:auto;-webkit-mask-position:right center;mask-position:right center}
+}
+/* ---------- Leadership: grouped chart (Organization | Position | Time) ---------- */
+.lead table.lead-chart{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);font-size:16px}
+.lead-chart th,.lead-chart td{padding:12px 20px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.lead-chart thead th{background:color-mix(in srgb,var(--ink) 7%,var(--paper));font:600 15px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.lead-chart tbody th{font-weight:600;width:32%}
+.lead-chart td.pos{position:relative;padding-left:40px;font-weight:500}
+.lead-chart td.pos::before{content:"";position:absolute;left:20px;top:19px;width:8px;height:8px;background:var(--red)}
+.lead-chart td.mono{width:22%;color:var(--red);font-size:13px;white-space:nowrap}
+.lead-chart tbody tr+tr td{border-top-color:color-mix(in srgb,var(--line) 55%,var(--paper))}
+@media(max-width:760px){
+  .lead table.lead-chart,.lead-chart tbody,.lead-chart tr,.lead-chart th,.lead-chart td{display:block;width:auto;border:0}
+  .lead-chart thead{display:none}
+  .lead-chart tbody{border-top:1px solid var(--line);padding:6px 0 10px}
+  .lead-chart tbody:first-of-type{border-top:0}
+  .lead-chart tbody th{padding:10px 16px 4px}
+  .lead-chart tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+  .lead-chart tr>th{flex-basis:100%}
+  .lead-chart td{padding:4px 16px}
+  .lead-chart td.pos{padding-left:34px}.lead-chart td.pos::before{left:16px;top:11px}
+}
+@media(min-width:1100px){
+  .timeline>li{grid-template-columns:236px minmax(0,1fr);column-gap:64px}
+  .timeline>li::before{left:268px}
+  .timeline>li::after{left:300px}
+  .timeline .when::after{right:-39px}
+}
+@media(max-width:760px){
+  .lead-chart tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+  .lead-chart tr>th{grid-column:1/-1}
+  .lead-chart td.mono{font-size:12px;padding-left:0}
+}
+@media(max-width:760px){.lead-chart tbody th,.lead-chart td.mono{width:auto}}
