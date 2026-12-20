@@ -264,27 +264,9 @@
     big.src = img.currentSrc || img.src; big.alt = img.alt || '';
     cap.textContent = img.alt || ''; cap.hidden = !img.alt;
     dlg.showModal();
-    zoom(img, false);
   };
-  // origin-aware: grow out of the clicked image, shrink back into it on close
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const delta = img => {
-    const a = img.getBoundingClientRect(), b = dlg.getBoundingClientRect();
-    if (!a.width || !b.width) return null;
-    return `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${a.width / b.width}, ${a.height / b.height})`;
-  };
-  const zoom = (img, closing) => {
-    const t = !still && dlg.animate && delta(img);
-    if (!t) { if (closing) dlg.close(); return; }
-    const k = [{ transform: t, opacity: .4 }, { transform: 'none', opacity: 1 }];
-    const anim = dlg.animate(closing ? k.reverse() : k, { duration: closing ? 260 : 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    if (closing) { const done = () => dlg.open && dlg.close(); anim.onfinish = done; setTimeout(done, 400); }
-  };
-  let closing = false;
-  const shut = () => { if (closing || !dlg.open) return; closing = true; from ? zoom(from, true) : dlg.close(); };
-  dlg.addEventListener('click', shut);
-  dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
-  dlg.addEventListener('close', () => { closing = false; big.removeAttribute('src'); from?.focus({ preventScroll: true }); });
+  dlg.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => { big.removeAttribute('src'); from?.focus({ preventScroll: true }); });
   imgs.forEach(img => {
     img.classList.add('zoomable');
     img.tabIndex = 0;
@@ -293,57 +275,4 @@
     img.addEventListener('click', () => open(img));
     img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); } });
   });
-})();
-
-// Gliding selection pill (his ask, Dec 20): BusBot stage tabs, Analysis plot buttons and the top-bar zone underline.
-// The leading edge moves first and the trailing edge catches up.
-(() => {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const make = (box, sel, cls, vertical) => {
-    if (!box) return;
-    const g = document.createElement('span');
-    g.className = 'glide ' + cls; g.setAttribute('aria-hidden', 'true');
-    box.prepend(g); box.classList.add('has-glide');
-    let last = null;
-    const place = (anim) => {
-      const t = box.querySelector(sel);
-      if (!t || !t.offsetWidth) { g.style.opacity = 0; return; }
-      const L = t.offsetLeft, R = box.clientWidth - (t.offsetLeft + t.offsetWidth);
-      const fast = '.26s cubic-bezier(.4,0,.2,1)', slow = '.26s cubic-bezier(.4,0,.2,1) .09s';
-      if (!anim || still || last === null) g.style.transition = 'none';
-      else if (L > last) g.style.transition = `right ${fast}, left ${slow}, top .2s, height .2s`;
-      else g.style.transition = `left ${fast}, right ${slow}, top .2s, height .2s`;
-      g.style.left = L + 'px'; g.style.right = R + 'px'; g.style.opacity = 1;
-      if (vertical) { g.style.top = t.offsetTop + 'px'; g.style.height = t.offsetHeight + 'px'; }
-      last = L;
-    };
-    place(false);
-    new MutationObserver(() => place(true)).observe(box, { subtree: true, attributes: true, attributeFilter: ['aria-selected', 'aria-pressed', 'aria-current'] });
-    addEventListener('resize', () => place(false));
-    addEventListener('load', () => place(false));
-    document.fonts && document.fonts.ready.then(() => place(false));
-  };
-  make(document.querySelector('.stages[role=tablist]'), '[aria-selected="true"]', 'glide-pill', true);
-  make(document.querySelector('.plot-nav'), '.pn[aria-pressed="true"]', 'glide-pill', true);
-  make(document.querySelector('.site-header .nav'), 'a[aria-current]', 'glide-line', false);
-})();
-
-// Magnetic hero buttons: lean toward the cursor, the label a little further. Fine pointers only.
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const btns = [...document.querySelectorAll('.hero .cta .btn')];
-  btns.forEach(b => { if (!b.querySelector('.mag')) b.innerHTML = '<span class="mag">' + b.innerHTML + '</span>'; });
-  const R = 90;
-  let raf = 0, px = 0, py = 0;
-  const tick = () => {
-    raf = 0;
-    btns.forEach(b => {
-      const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const dx = px - cx, dy = py - cy, reach = Math.max(r.width, r.height) / 2 + R;
-      const k = Math.hypot(dx, dy) < reach ? 1 : 0;
-      b.style.setProperty('--mx', (dx * .18 * k).toFixed(1) + 'px'); b.style.setProperty('--my', (dy * .28 * k).toFixed(1) + 'px');
-    });
-  };
-  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { px = py = -9999; tick(); });
 })();

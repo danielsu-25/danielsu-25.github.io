@@ -871,26 +871,3 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.card-link.proj-btn{transition:none}.card-link.proj-btn:hover{transform:none}}
 /* theme switch fades (View Transitions) */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:ease}
-/* ---------- gliding selection (tabs, plot buttons, top-bar zone) ---------- */
-.has-glide{position:relative}
-.glide{position:absolute;pointer-events:none;opacity:0}
-.glide-pill{top:0;height:100%;background:var(--red);z-index:0}
-.has-glide>button{position:relative;z-index:1}
-.stages.has-glide button[aria-selected=true]:not(:hover),.plot-nav.has-glide .pn[aria-pressed=true]:not(:hover){background-size:0 100%}
-.stages.has-glide button[aria-selected=true],.plot-nav.has-glide .pn[aria-pressed=true]{background-color:transparent}
-.glide-line{bottom:0;height:3px;background:var(--red);z-index:2}
-.site-header .nav.has-glide a[aria-current]::after{transform:scaleX(0)}
-@media(max-width:800px){.glide-line{display:none}.site-header .nav.has-glide a[aria-current]::after{transform:scaleX(1)}}
-/* phone menu unfolds from the menu button */
-@media(max-width:800px){
-  .site-header .nav.open{animation:menu-unfold .38s cubic-bezier(.2,.8,.2,1)}
-  @keyframes menu-unfold{from{clip-path:circle(0 at calc(100% - 96px) 0)}to{clip-path:circle(150% at calc(100% - 96px) 0)}}
-}
-@media(prefers-reduced-motion:reduce){.site-header .nav.open{animation:none}}
-/* lightbox backdrop fades with the zoom */
-.lightbox[open]::backdrop{animation:lb-fade .3s ease}
-@keyframes lb-fade{from{opacity:0}}
-/* magnetic hero buttons */
-.hero .cta .btn{transform:translate(var(--mx,0px),var(--my,0px))}
-.hero .cta .btn:hover{transform:translate(var(--mx,0px),var(--my,0px)) scale(1.05)}
-.hero .cta .btn .mag{display:inline-block;transform:translate(calc(var(--mx,0px) * .5),calc(var(--my,0px) * .5));transition:transform .2s var(--ease)}
