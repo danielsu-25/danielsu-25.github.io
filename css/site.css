@@ -751,3 +751,30 @@ a.tbf:hover b{color:var(--red)}
 /* manual theme choice: explicit palettes, so the toggle works even if a host page forces color-scheme */
 :root[data-mode=light]{--bg:#EFEDEA;--paper:#F7F6F3;--ink:#161616;--mute:#5C5A57;--line:#C9C5BF;--grid:#E2DFDA;--grid2:#D7D3CC;--red:#C8102E;color-scheme:light}
 :root[data-mode=dark]{--bg:#121212;--paper:#181818;--ink:#FAF9F7;--mute:#A3A09B;--line:#2E2E2E;--grid:#1C1C1C;--grid2:#232323;--red:#FF4D5A;color-scheme:dark}
+/* ---------- Experience cleanup (Dec 20, his ask) ---------- */
+.timeline>li::before{display:none}                         /* no red segment on the dividers */
+.timeline>li{padding:var(--s4) 0}
+.timeline .when{padding-top:2px}
+.timeline .when .mono{font:600 clamp(18px,1.7vw,22px)/1.2 var(--cond);letter-spacing:.01em}
+.logo-line{height:96px;max-width:100%;margin-top:20px}
+.line-um{width:185px}.line-gd{width:189px}.line-tamuk{width:236px}
+.timeline .org{margin:6px 0 14px}
+.timeline ul.pts li{padding:5px 0 5px 26px}
+/* hardware drawings + gear, kept inside each job row so nothing crosses a divider */
+.exp-deco{display:none}
+@media(min-width:1200px){
+  .timeline>li>div:last-child{padding-right:250px}
+  .exp-deco{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:16px;position:absolute;right:0;top:var(--s4);bottom:var(--s4);width:220px;overflow:hidden;pointer-events:none}
+}
+.iso-hw{width:auto;height:min(150px,45%);fill:none;stroke:color-mix(in srgb,var(--mute) 55%,var(--bg));stroke-width:1.2;stroke-linejoin:round;overflow:visible}
+.iso-hw *{vector-effect:non-scaling-stroke}
+.iso-hw .fl{fill:var(--bg);stroke:none}
+.iso-hw .th,.iso-hw .hole{stroke-width:.9}
+.exp-gear{height:auto;max-height:45%;fill:none;stroke:color-mix(in srgb,var(--mute) 40%,var(--bg));stroke-width:1.2;stroke-linejoin:round;flex:none}
+.exp-gear *{vector-effect:non-scaling-stroke}
+/* Leadership chart: Time | Position | Organization */
+.lead-chart .lead-head{padding:8px 0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lead-chart .lead-head span{color:var(--mute)!important}
+.lead li>.mono{color:var(--red)}
+@media(max-width:760px){.lead-chart .lead-head{display:none}}
+@media(max-width:760px){.logo-line{height:64px;margin:10px 0 6px}.line-um{width:123px}.line-gd{width:126px}.line-tamuk{width:184px}}
