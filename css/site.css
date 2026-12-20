@@ -834,3 +834,5 @@ a.tbf:hover b{color:var(--red)}
 html{scroll-padding-top:64px}
 /* hero gears sit higher (his ask, Dec 20) */
 .deco-hero{transform:translateY(-75%)}
+/* hero buttons and links spread out (his ask, Dec 20) */
+.hero .cta{gap:14px 28px}
