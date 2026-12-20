@@ -246,3 +246,31 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
 })();
+
+// Click any image to see it full size (his ask, Dec 20). Native <dialog>: Esc, click or the button closes it.
+(() => {
+  const imgs = [...document.querySelectorAll('main img')].filter(i => !i.closest('a, button'));
+  if (!imgs.length || !window.HTMLDialogElement) return;
+  const dlg = document.createElement('dialog');
+  dlg.className = 'lightbox';
+  dlg.innerHTML = '<button type="button" class="lb-close" aria-label="Close full-size image">×</button><img alt=""><p class="lb-cap mono"></p>';
+  document.body.append(dlg);
+  const big = dlg.querySelector('img'), cap = dlg.querySelector('.lb-cap');
+  let from = null;
+  const open = img => {
+    from = img;
+    big.src = img.currentSrc || img.src; big.alt = img.alt || '';
+    cap.textContent = img.alt || ''; cap.hidden = !img.alt;
+    dlg.showModal();
+  };
+  dlg.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => { big.removeAttribute('src'); from?.focus({ preventScroll: true }); });
+  imgs.forEach(img => {
+    img.classList.add('zoomable');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'View full size' + (img.alt ? ': ' + img.alt : ''));
+    img.addEventListener('click', () => open(img));
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); } });
+  });
+})();

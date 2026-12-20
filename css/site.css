@@ -836,3 +836,13 @@ html{scroll-padding-top:64px}
 .deco-hero{transform:translateY(-75%)}
 /* hero buttons and links spread out (his ask, Dec 20) */
 .hero .cta{gap:14px 28px}
+/* ---------- full-size image viewer ---------- */
+img.zoomable{cursor:zoom-in}
+img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.lightbox{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:12px;max-width:min(96vw,1600px);max-height:94vh;cursor:zoom-out;overflow:hidden}
+.lightbox::backdrop{background:color-mix(in srgb,#000 80%,transparent)}
+.lightbox img{display:block;max-width:calc(min(96vw,1600px) - 26px);max-height:calc(94vh - 70px);width:auto;height:auto;margin:auto;background:#fff}
+.lb-cap{margin:10px 40px 0 2px;font-size:12px;color:var(--mute)}
+.lb-close{position:absolute;top:6px;right:6px;width:36px;height:36px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.lb-close:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.lightbox img{width:calc(min(96vw,1600px) - 26px);height:calc(94vh - 70px);max-width:none;max-height:none;object-fit:contain;background:none}
