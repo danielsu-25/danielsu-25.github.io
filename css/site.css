@@ -862,4 +862,12 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
   .sheet>.spec{order:1}
   .sheet>.sheet-vis{order:2;border-right:0;border-left:1px solid var(--line)}
 }
-.card-link[href="work/busbot.html"]{color:var(--red);font-weight:600}
+/* project buttons: same as Resume (red outline + text, fills red left to right on hover) */
+.card-link.proj-btn{align-self:flex-start;min-height:44px;padding:0 18px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);border-radius:6px;
+  color:var(--red);font-weight:600;background:linear-gradient(var(--red),var(--red)) left/0% 100% no-repeat;
+  transition:background-size .35s var(--ease),color .3s ease,border-color .3s ease,transform .2s var(--ease)}
+.card-link.proj-btn:hover,.card-link.proj-btn:focus-visible{background-size:100% 100%;color:#fff;border-color:var(--red);transform:scale(1.05)}
+.card-link.proj-btn:hover span,.card-link.proj-btn:focus-visible span{color:#fff}
+@media(prefers-reduced-motion:reduce){.card-link.proj-btn{transition:none}.card-link.proj-btn:hover{transform:none}}
+/* theme switch fades (View Transitions) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:ease}

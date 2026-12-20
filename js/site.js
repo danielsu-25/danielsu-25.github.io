@@ -15,7 +15,9 @@
     const shown = getComputedStyle(document.body).backgroundColor.match(/\d+/);
     const current = root.dataset.mode || (shown && +shown[0] < 128 ? 'dark' : 'light');
     const next = current === 'dark' ? 'light' : 'dark';
-    root.dataset.mode = next;
+    // fade between themes instead of switching instantly (View Transitions; instant where unsupported or with reduced motion)
+    if (document.startViewTransition && !reduce) document.startViewTransition(() => { root.dataset.mode = next; });
+    else root.dataset.mode = next;
     store.set('localStorage', 'theme', next);
   });
 
