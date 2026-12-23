@@ -25,20 +25,22 @@
 
 <div class="intro" id="intro" role="dialog" aria-label="Intro" hidden>
   <button class="intro-skip" type="button">Skip</button>
-  <svg class="intro-logo" id="intro-logo" viewBox="0 0 68 106" aria-hidden="true">
-    <rect class="il" pathLength="1" x="2.25" y="2.25" width="63.5" height="63.5" fill="none" stroke="var(--ink)" stroke-width="4.5"/>
-    <path class="il" pathLength="1" style="animation-delay:.45s" d="M23 20V48H31A14 14 0 0 0 31 20Z" fill="none" stroke="var(--red)" stroke-width="6"/>
-    <path class="il" pathLength="1" style="animation-delay:.8s" d="M34 66V80" fill="none" stroke="var(--ink)" stroke-width="4.5"/>
-    <path class="ifill" style="animation-delay:1s" d="M31.75 78H36.25L52 102.5H16Z" fill="var(--ink)"/>
-    <path class="il" pathLength="1" style="animation-delay:1.1s" d="M0 104H68" fill="none" stroke="var(--ink)" stroke-width="4.5"/>
+  <svg class="intro-logo" id="intro-logo" viewBox="-64 -64 128 128" aria-hidden="true">
+    <path class="il" pathLength="1" style="stroke-linecap:butt" d="M0 -33H30L47 -16V16L30 33H0" fill="none" stroke="var(--ink)" stroke-width="10"/>
+    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.55s" d="M0 -12V12" fill="none" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.55s" d="M-12 0H12" fill="none" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.85s" d="M0 -20V-63" fill="none" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.85s" d="M0 20V63" fill="none" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.85s" d="M-20 0H-63" fill="none" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.85s" d="M20 0H63" fill="none" stroke="var(--red)" stroke-width="5"/>
   </svg>
-  <p class="mono">Click the datum to enter</p>
+  <p class="mono">Click to enter</p>
 </div>
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Daniel Su, back to top">
-      <svg viewBox="0 0 68 106" aria-hidden="true"><rect x="2.25" y="2.25" width="63.5" height="63.5" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M23 20V48H31A14 14 0 0 0 31 20Z" fill="none" stroke="var(--red)" stroke-width="6"/><path d="M34 66V80" stroke="currentColor" stroke-width="4.5"/><path d="M31.75 78H36.25L52 102.5H16Z" fill="currentColor"/><path d="M0 104H68" stroke="currentColor" stroke-width="4.5"/></svg>
+      <svg viewBox="-64 -64 128 128" aria-hidden="true"><path d="M0 -33H30L47 -16V16L30 33H0" fill="none" stroke="currentColor" stroke-width="10"/><path d="M0 -12V12M-12 0H12M0 -63V-20M0 20V63M-63 0H-20M20 0H63" fill="none" stroke="var(--red)" stroke-width="5"/></svg>
     </a>
     <span class="ver" role="img" aria-label="Version A"><small>VER</small>A</span>
     <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
@@ -80,7 +82,7 @@
       <p>My parents gave me this opportunity through engineering, and I’m following in their footsteps. I’m a senior at Boston University studying Mechanical Engineering with a concentration in Manufacturing, and the work I like most sits close to the shop floor: designing fixtures, machining and assembling parts, and improving the processes that build them. I take on problems with persistence, hold my work to a standard of excellence, and treat every chance to learn as a privilege.</p>
       <p>Studying in Madrid in the spring of my sophomore year opened my eyes to the rest of the world. Back in Boston, I’m the Lead Undergraduate Teaching Fellow for EK381, mentor younger students through SASE, and serve as Website Chair for Theta Tau. Outside engineering, you’ll find me lifting, skiing or playing basketball.</p>
     </div>
-    <svg class="about-logo" viewBox="0 0 68 106" aria-hidden="true" focusable="false"><rect x="2.25" y="2.25" width="63.5" height="63.5" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M23 20V48H31A14 14 0 0 0 31 20Z" fill="none" stroke="var(--red)" stroke-width="6"/><path d="M34 66V80" stroke="currentColor" stroke-width="4.5"/><path d="M31.75 78H36.25L52 102.5H16Z" fill="currentColor"/><path d="M0 104H68" stroke="currentColor" stroke-width="4.5"/></svg></div><!--bio-wrap-->
+    <svg class="about-logo" viewBox="-64 -64 128 128" aria-hidden="true" focusable="false"><path d="M0 -33H30L47 -16V16L30 33H0" fill="none" stroke="currentColor" stroke-width="10"/><path d="M0 -12V12M-12 0H12M0 -63V-20M0 20V63M-63 0H-20M20 0H63" fill="none" stroke="var(--red)" stroke-width="5"/></svg></div><!--bio-wrap-->
     <div class="cloud-head">
       <h3>Skills</h3>
       <ul class="legend" aria-hidden="true"><li class="k-cad"><i></i>CAD &amp; design</li><li class="k-code"><i></i>Programming &amp; data</li><li class="k-mfg"><i></i>Manufacturing</li><li class="k-test"><i></i>Testing &amp; instrumentation</li></ul>
@@ -403,7 +405,7 @@
 
 <footer class="site-footer">
   <div class="wrap tb-foot">
-    <div class="tbf-rev mono"><span>Rev</span><b>A</b><span>Initial release</span><span>Dec 2026</span></div><div class="tbf tbf-logo" aria-hidden="true"><svg viewBox="0 0 68 106" aria-hidden="true"><rect x="2.25" y="2.25" width="63.5" height="63.5" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M23 20V48H31A14 14 0 0 0 31 20Z" fill="none" stroke="var(--red)" stroke-width="6"/><path d="M34 66V80" stroke="currentColor" stroke-width="4.5"/><path d="M31.75 78H36.25L52 102.5H16Z" fill="currentColor"/><path d="M0 104H68" stroke="currentColor" stroke-width="4.5"/></svg></div><div class="tbf"><span class="mono">Drawn by</span><b>Daniel Su</b></div>
+    <div class="tbf-rev mono"><span>Rev</span><b>A</b><span>Initial release</span><span>Dec 2026</span></div><div class="tbf tbf-logo" aria-hidden="true"><svg viewBox="-64 -64 128 128" aria-hidden="true"><path d="M0 -33H30L47 -16V16L30 33H0" fill="none" stroke="currentColor" stroke-width="10"/><path d="M0 -12V12M-12 0H12M0 -63V-20M0 20V63M-63 0H-20M20 0H63" fill="none" stroke="var(--red)" stroke-width="5"/></svg></div><div class="tbf"><span class="mono">Drawn by</span><b>Daniel Su</b></div>
     <div class="tbf"><span class="mono">Based in</span><b>Boston, MA</b></div>
     <a class="tbf" href="https://www.linkedin.com/in/danielwsu" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>in/danielwsu ↗</b></a>
     <a class="tbf" href="mailto:daniel25.su@gmail.com"><span class="mono">Email</span><b>daniel25.su@gmail.com</b></a>

@@ -32,7 +32,7 @@
     if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn?.setAttribute('aria-expanded', 'false'); }
   });
 
-  /* intro: the datum draws itself, then flies into the header.
+  /* intro: the logo draws itself, then flies into the header.
      Opens on click, key, scroll or by itself; once per session. */
   const intro = document.getElementById('intro');
   const logo = document.getElementById('intro-logo');

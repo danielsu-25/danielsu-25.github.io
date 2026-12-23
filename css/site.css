@@ -75,7 +75,6 @@ h2{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.01em}
 .intro-logo{width:clamp(120px,22vw,190px);height:auto;transition:transform .7s var(--ease);transform-origin:0 0}
 .intro-skip{position:absolute;top:16px;right:16px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:inherit;cursor:pointer;transition:opacity .3s}
 .il{stroke-linecap:square;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s var(--ease) forwards}
-.ifill{opacity:0;animation:fade .4s ease forwards}
 body.locked{overflow:hidden}
 body.locked .site-header .brand svg{visibility:hidden}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -451,7 +450,7 @@ main::before{content:"";position:absolute;inset:0 auto 0 50%;transform:translate
 /* ---------- experience: line-art logos under the dates ---------- */
 .timeline .when .mono{color:var(--red);display:block}
 
-/* ---------- About: Datum logo in the open space ---------- */
+/* ---------- About: logo in the open space ---------- */
 #about .wrap{position:relative}
 .about-logo{position:absolute;right:var(--gut);top:-8px;width:84px;height:auto;z-index:1;color:var(--ink)}
 @media(max-width:700px){.about-logo{width:52px;top:0}}
@@ -521,7 +520,7 @@ main::before{content:"";position:absolute;inset:0 auto 0 50%;transform:translate
   background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10px) left bottom/100% 5px no-repeat,
              repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 50px) left bottom/100% 10px no-repeat}
 .site-header .brand{height:100%;padding:0 20px;border-right:1px solid var(--line);gap:0}
-.site-header .brand svg{width:auto;height:42px}
+.site-header .brand svg{width:50px;height:50px}
 .site-header .nav{flex:1;margin:0;height:100%;gap:0;display:flex}
 .site-header .nav a{flex:1 1 0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 12px;border-right:1px solid var(--line);font-size:15px;color:var(--mute)}
 .site-header .nav a::before{content:attr(data-z);position:absolute;top:6px;left:8px;font:500 10px/1 var(--mono);letter-spacing:.06em;color:var(--mute);opacity:.8}
@@ -720,7 +719,7 @@ main{background-position:var(--gx,0px) 0}
   background:var(--paper)}
 .tbf{display:flex;flex-direction:column;gap:4px;padding:14px 16px 12px;border-left:1px solid var(--line);color:var(--ink);text-decoration:none;min-width:0}
 .tbf-logo{grid-row:2/4;border-left:0;align-items:center;justify-content:center;padding:10px 0}
-.tbf-logo svg{height:46px;width:auto}
+.tbf-logo svg{height:56px;width:auto}
 .tbf .mono{font-size:11px;letter-spacing:.04em;color:var(--mute)}
 .tbf b{font-weight:500;font-size:15px;overflow-wrap:anywhere}
 a.tbf{transition:background .2s var(--ease)}
