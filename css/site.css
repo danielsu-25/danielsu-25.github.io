@@ -529,7 +529,7 @@ main::before{content:"";position:absolute;inset:0 auto 0 50%;transform:translate
   background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10px) left bottom/100% 5px no-repeat,
              repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 50px) left bottom/100% 10px no-repeat}
 .site-header .brand{height:100%;padding:0 20px;border-right:1px solid var(--line);gap:0}
-.site-header .brand svg{width:50px;height:50px}
+.site-header .brand svg{width:40px;height:40px}
 .site-header .nav{flex:1;margin:0;height:100%;gap:0;display:flex}
 .site-header .nav a{flex:1 1 0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 12px;border-right:1px solid var(--line);font-size:15px;color:var(--mute)}
 .site-header .nav a::before{content:attr(data-z);position:absolute;top:6px;left:8px;font:500 10px/1 var(--mono);letter-spacing:.06em;color:var(--mute);opacity:.8}
