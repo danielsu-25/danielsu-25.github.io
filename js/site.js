@@ -32,7 +32,7 @@
     if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn?.setAttribute('aria-expanded', 'false'); }
   });
 
-  /* intro: the logo draws itself, then flies into the header.
+  /* intro: center lines sweep the screen, pull in to form the logo, which then flies into the header.
      Opens on click, key, scroll or by itself; once per session. */
   const intro = document.getElementById('intro');
   const logo = document.getElementById('intro-logo');
@@ -60,7 +60,7 @@
       addEventListener('keydown', enter, { once: true });
       addEventListener('wheel', enter, { once: true, passive: true });
       addEventListener('touchmove', enter, { once: true, passive: true });
-      setTimeout(enter, 2600);
+      setTimeout(enter, 2700);
     }
   }
 

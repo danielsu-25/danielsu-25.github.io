@@ -25,14 +25,17 @@
 
 <div class="intro" id="intro" role="dialog" aria-label="Intro" hidden>
   <button class="intro-skip" type="button">Skip</button>
-  <svg class="intro-logo" id="intro-logo" viewBox="-64 -64 128 128" aria-hidden="true">
-    <path class="il" pathLength="1" style="stroke-linecap:butt" d="M0 -33H30L47 -16V16L30 33H0" fill="none" stroke="var(--ink)" stroke-width="10"/>
-    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.55s" d="M0 -12V12" fill="none" stroke="var(--red)" stroke-width="5"/>
-    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.55s" d="M-12 0H12" fill="none" stroke="var(--red)" stroke-width="5"/>
-    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.85s" d="M0 -20V-63" fill="none" stroke="var(--red)" stroke-width="5"/>
-    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.85s" d="M0 20V63" fill="none" stroke="var(--red)" stroke-width="5"/>
-    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.85s" d="M-20 0H-63" fill="none" stroke="var(--red)" stroke-width="5"/>
-    <path class="il" pathLength="1" style="stroke-linecap:butt;animation-delay:.85s" d="M20 0H63" fill="none" stroke="var(--red)" stroke-width="5"/>
+  <svg class="intro-logo" id="intro-logo" viewBox="-64 -64 128 128" fill="none" aria-hidden="true">
+    <path class="hl hl-x" d="M-1500 0H1500"/><path class="hl hl-y" d="M0 -1500V1500"/>
+    <path class="il" pathLength="1" style="animation-delay:1.25s;animation-duration:.75s" d="M0 -33H30L47 -16V16L30 33H0" stroke="var(--ink)" stroke-width="10"/>
+    <path class="il" pathLength="1" style="animation-delay:0.75s;animation-duration:0.4s" d="M0 -63V-20" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="animation-delay:0.75s;animation-duration:0.4s" d="M0 63V20" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="animation-delay:0.75s;animation-duration:0.4s" d="M-63 0H-20" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="animation-delay:0.75s;animation-duration:0.4s" d="M63 0H20" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="animation-delay:1s;animation-duration:0.4s" d="M0 0V-12" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="animation-delay:1s;animation-duration:0.4s" d="M0 0V12" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="animation-delay:1s;animation-duration:0.4s" d="M0 0H-12" stroke="var(--red)" stroke-width="5"/>
+    <path class="il" pathLength="1" style="animation-delay:1s;animation-duration:0.4s" d="M0 0H12" stroke="var(--red)" stroke-width="5"/>
   </svg>
   <p class="mono">Click to enter</p>
 </div>
