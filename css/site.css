@@ -879,3 +879,11 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.card-link.proj-btn{transition:none}.card-link.proj-btn:hover{transform:none}}
 /* theme switch fades (View Transitions) */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:ease}
+/* hero links: one per line under the buttons */
+.cta-links{list-style:none;margin:16px 0 0;padding:0}
+.cta-links .txt{padding:10px 0}
+/* licenses and certifications, under Leadership */
+.cert-link{display:block;width:fit-content;padding:6px 0;font-weight:500;font-size:15px;color:var(--red);text-decoration:none}
+.cert-link:hover{text-decoration:underline;text-underline-offset:3px}
+/* the link list adds 148px to the column: lift the gears by half of it so they stay behind the name */
+.deco-hero{transform:translateY(calc(-75% - 74px))}
