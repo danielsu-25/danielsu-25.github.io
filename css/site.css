@@ -359,7 +359,7 @@ a.contact-card:hover{border-color:var(--ink)}
 .logo-tile{display:block;width:100px;height:56px;flex:none;border:1px solid var(--line);background:#fff;padding:7px 9px;border-radius:8px;overflow:hidden}
 .logo-tile img{display:block;width:100%;height:100%;object-fit:contain}
 .logo-tile.full{padding:0;background:#01308A;border-color:#01308A}
-@media(max-width:560px){.logo-tile{width:80px;height:46px;padding:5px 7px}}
+@media(max-width:620px){.logo-tile{width:80px;height:46px;padding:5px 7px}}
 @media(max-width:600px){.stages span.on{box-shadow:none}}
 
 /* ---------- about: stacked paragraphs ---------- */
@@ -882,8 +882,19 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 /* hero links: one per line under the buttons */
 .cta-links{list-style:none;margin:16px 0 0;padding:0}
 .cta-links .txt{padding:10px 0}
-/* licenses and certifications, under Leadership */
-.cert-link{display:block;width:fit-content;padding:6px 0;font-weight:500;font-size:15px;color:var(--red);text-decoration:none}
-.cert-link:hover{text-decoration:underline;text-underline-offset:3px}
-/* the link list adds 148px to the column: lift the gears by half of it so they stay behind the name */
-.deco-hero{transform:translateY(calc(-75% - 74px))}
+/* the link list adds 104px to the column: lift the gears by half of it so they stay behind the name */
+.deco-hero{transform:translateY(calc(-75% - 52px))}
+/* three buttons stay on one line on phones */
+@media(max-width:620px){.hero .cta{gap:12px 10px}.cta .btn{padding:0 14px}}
+@media(max-width:620px),(min-width:861px) and (max-width:1160px){.cta .wide{display:none}}
+/* less empty space between the sheet line and each section heading (his ask) */
+.section{--pt:clamp(40px,4vw,48px);padding-top:var(--pt)}
+.section .sheet-ico{top:calc(-1*var(--pt) - 1px)}
+.section>.bg-gears{margin-top:-56px}
+/* licenses and certifications: same cards as the projects */
+.certs{margin-top:var(--s5);scroll-margin-top:20px}
+.certs h3{font-size:26px;margin-bottom:var(--s2)}
+.certs .cards{margin-top:0}
+.certs .card h4{font:600 24px/1.1 var(--cond);margin:0}
+.certs .card h4 a{text-decoration:none}
+.certs .card h4 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
