@@ -305,9 +305,6 @@ a.contact-card:hover{border-color:var(--ink)}
 @media(max-width:860px){.bio2{grid-template-columns:1fr;gap:16px}}
 .cloud-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-top:var(--s5)}
 .cloud-head h3{font-size:28px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:0;padding:0}
-.legend li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
-.legend i{width:12px;height:12px;border-radius:50%;background:var(--k)}
 .skillmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,220px) minmax(170px,220px) minmax(0,1fr);
   grid-template-areas:"s-cad h-cad h-code s-code" "s-mfg h-mfg h-test s-test";gap:12px;margin-top:var(--s3);padding:clamp(20px,3vw,40px);border:1px solid var(--line);background:var(--paper)}
 .sats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-content:center;align-items:center}
