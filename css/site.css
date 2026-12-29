@@ -915,4 +915,15 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(max-width:860px){.arm{left:2%;top:10px;bottom:auto;width:98%;max-width:600px}}
 /* title block under the photo: rules run to the frame, every cell is closed */
 .portrait{padding:0}.portrait img{display:block;width:calc(100% - 20px);margin:10px}
-.portrait .tb{margin:0}.portrait .tb>div{padding:9px 14px}
+.portrait{container-type:inline-size}
+.st{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.st>div{padding:11px 14px;min-width:0;border-top:1px solid var(--line)}
+.st>div:nth-child(3){border-left:1px solid var(--line)}
+.st>.w{grid-column:1/-1}
+.st b{display:block;font:500 14px/1.35 var(--sans);color:var(--ink);margin-top:2px}
+.st .t{font:600 24px/1.15 var(--cond);margin:0 0 5px}
+.st .n{font:600 25px/1.1 var(--cond);white-space:nowrap}
+.st small{font:500 14px var(--sans);color:var(--mute)}
+.st span{display:block;font:400 14px/1.45 var(--sans);color:var(--mute)}
+.st .u{color:var(--ink);font-weight:500}
+@container(max-width:400px){.st>div{padding-inline:10px}.st .n{font-size:22px}.st .t{font-size:21px}}
