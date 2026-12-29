@@ -388,13 +388,10 @@ main{position:relative;counter-reset:sheet;background:
 .section,.hero{position:relative}
 .section>.wrap,.hero>.wrap{position:relative;z-index:1}
 .deco{position:absolute;pointer-events:none;z-index:0}
-.deco,.deco-hero{fill:none;stroke:color-mix(in srgb,var(--mute) 60%,transparent);stroke-width:1.25;stroke-linejoin:round}
-.deco *,.deco-hero *{vector-effect:non-scaling-stroke}
-.deco .cl,.deco-hero .cl{stroke:var(--red);opacity:.5;stroke-dasharray:14 4 3 4}
+.deco{fill:none;stroke:color-mix(in srgb,var(--mute) 60%,transparent);stroke-width:1.25;stroke-linejoin:round}
+.deco *{vector-effect:non-scaling-stroke}
+.deco .cl{stroke:var(--red);opacity:.5;stroke-dasharray:14 4 3 4}
 .hero .wrap>div:first-child{position:relative;isolation:isolate}
-.deco-hero{position:absolute;z-index:-1;left:-4%;top:50%;transform:translateY(-50%);width:min(600px,115%);height:auto;pointer-events:none;
-  stroke:color-mix(in srgb,var(--mute) 32%,transparent)}
-.deco-hero .cl{opacity:.35}
 .deco-side{width:96px;right:calc(50% - min(var(--max),100%)/2 + var(--gut));top:calc(clamp(56px,9vw,112px) + 8px)}
 .deco-corner{width:92px;right:calc(50% - min(var(--max),100%)/2 + var(--gut));bottom:10px}
 .hero,.section{overflow:clip}
@@ -403,7 +400,7 @@ main{position:relative;counter-reset:sheet;background:
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin,.spin2{animation:none}}
 @media(max-width:1100px){.deco-side{display:none}}
-@media(max-width:860px){.deco-hero{width:100%;left:0}.deco-corner{width:80px;right:var(--gut);bottom:8px}}
+@media(max-width:860px){.deco-corner{width:80px;right:var(--gut);bottom:8px}}
 /* hex-nut bullets */
 .p-body li::before,.timeline ul.pts li::before{width:14px;height:14px;border:0;transform:none;background:var(--red);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Cpath d='M22.5 12.0 L17.2 21.1 L6.8 21.1 L1.5 12.0 L6.7 2.9 L17.2 2.9Z'/%3E%3Ccircle cx='12' cy='12' r='4.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Cpath d='M22.5 12.0 L17.2 21.1 L6.8 21.1 L1.5 12.0 L6.7 2.9 L17.2 2.9Z'/%3E%3Ccircle cx='12' cy='12' r='4.6'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -835,8 +832,6 @@ a.tbf:hover b{color:var(--red)}
 .lead-chart thead th{background:color-mix(in srgb,var(--ink) 7%,var(--paper));color:var(--mute);border-color:var(--line)}
 /* nav jumps land each sheet flush under the top bar (64px tall) */
 html{scroll-padding-top:64px}
-/* hero gears sit higher (his ask, Dec 20) */
-.deco-hero{transform:translateY(-75%)}
 /* hero buttons and links spread out (his ask, Dec 20) */
 .hero .cta{gap:14px 28px}
 /* ---------- full-size image viewer ---------- */
@@ -874,11 +869,6 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.card-link.proj-btn{transition:none}.card-link.proj-btn:hover{transform:none}}
 /* theme switch fades (View Transitions) */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:ease}
-/* hero links: one per line under the buttons */
-.cta-links{list-style:none;margin:16px 0 0;padding:0}
-.cta-links .txt{padding:10px 0}
-/* the link list adds 104px to the column: lift the gears by half of it so they stay behind the name */
-.deco-hero{transform:translateY(calc(-75% - 52px))}
 /* three buttons stay on one line on phones */
 @media(max-width:620px){.hero .cta{gap:12px 10px}.cta .btn{padding:0 14px}}
 @media(max-width:620px),(min-width:861px) and (max-width:1160px){.cta .wide{display:none}}
@@ -914,3 +904,18 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .card-body h3+.mono{margin-top:-2px}
 .spec-top h3{margin:0 0 4px}
 .spec-top h3+.mono{margin-bottom:10px}
+/* ---------- intro: icon buttons, robot arm backdrop, closed title block ---------- */
+.ci{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero .cta{gap:14px}.hero .cta .btn{background-color:var(--bg)}
+.portrait{position:relative;z-index:1}
+.icons{display:flex;gap:14px;flex-basis:100%}.btn.sq{width:44px;padding:0!important;justify-content:center}
+.cta .btn.sq:not(.p){color:var(--ink);border-color:var(--line);background-image:linear-gradient(var(--ink),var(--ink))}
+.cta .btn.sq:not(.p):hover{color:var(--bg);border-color:var(--ink)}
+@media(max-width:620px){.hero .cta{gap:12px 10px}.icons{gap:10px}}
+.arm{position:absolute;z-index:-1;left:.3%;bottom:22px;width:60%;height:auto;overflow:visible;pointer-events:none;fill:none;
+  stroke:color-mix(in srgb,var(--mute) 26%,var(--bg));stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.arm *{vector-effect:non-scaling-stroke}.arm .ap{fill:var(--bg)}.arm .ns{stroke:none}
+@media(max-width:860px){.arm{left:2%;top:10px;bottom:auto;width:98%;max-width:600px}}
+/* title block under the photo: rules run to the frame, every cell is closed */
+.portrait{padding:0}.portrait img{display:block;width:calc(100% - 20px);margin:10px}
+.portrait .tb{margin:0}.portrait .tb>div{padding:9px 14px}
