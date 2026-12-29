@@ -896,7 +896,7 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .certs h3{font-size:26px;margin-bottom:var(--s2)}
 .certs .cards{position:relative;margin:0 auto;max-width:1000px;gap:56px}
 /* one big gear turning behind the two boxes */
-.certs .cert-gear{display:block;z-index:-1;width:min(510px,52%);left:50%;top:50%;transform:translate(-50%,-50%)}
+.certs .cert-gear{display:block;z-index:-1;width:min(440px,44%);left:35%;top:62%;transform:translate(-50%,-50%)}
 @media(max-width:940px){.certs .cards{gap:32px}}
 /* side by side: name, logo, details and button line up across the boxes */
 @media(min-width:761px){.certs .cards{row-gap:0}.certs .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}.certs .proj-btn{justify-self:start}}
