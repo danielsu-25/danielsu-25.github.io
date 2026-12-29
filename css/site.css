@@ -366,19 +366,18 @@ a.contact-card:hover,.pager a:hover{border-color:var(--red)}
 
 /* ---------- drawing-sheet grid across the page ---------- */
 :root{--grid2:light-dark(#D7D3CC,#232323)}
+/* the first two layers repaint the heavy grid line at each content edge (--gx, --gr) as a light one, so nothing boxes the page in */
 main{position:relative;counter-reset:sheet;background:
+  linear-gradient(var(--grid),var(--grid)) 0 0/1px 100% no-repeat,
+  linear-gradient(var(--grid),var(--grid)) 0 0/1px 100% no-repeat,
   linear-gradient(var(--grid2) 1px,transparent 1px) 0 0/200px 200px,
   linear-gradient(90deg,var(--grid2) 1px,transparent 1px) 0 0/200px 200px,
   linear-gradient(var(--grid) 1px,transparent 1px) 0 0/40px 40px,
   linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
 .hero{background:none}
-/* sheet frame: two vertical rules just outside the content column */
-main::before{content:"";position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);pointer-events:none;
-  width:calc(min(var(--max),100%) - 2*var(--gut) + 48px);border-inline:1px solid var(--line)}
 /* sheet numbers, like a drawing set */
 .section{counter-increment:sheet}
 .section>.wrap{position:relative}
-@media(max-width:700px){main::before{display:none}}
 
 /* ---------- engineering iconography ---------- */
 .sheet-ico{position:absolute;top:calc(-1*clamp(56px,9vw,112px) - 1px);right:var(--gut);display:flex;align-items:center;gap:8px;
@@ -557,18 +556,15 @@ main::before{content:"";position:absolute;inset:0 auto 0 50%;transform:translate
 @media(max-width:860px){.bio-wrap{grid-template-columns:1fr}.about-logo{width:84px;justify-self:start;padding:0;background:none}}
 @media(min-width:801px){.site-header .wrap{max-width:calc(min(var(--max),100%) - 2*var(--gut) + 48px)}}
 .about-logo{width:clamp(100px,9vw,128px);padding:0;background:none}
-/* frame and top bar share one centring rule so their edges coincide exactly */
-main::before{inset:0;margin-inline:auto;transform:none;box-sizing:border-box}
-@media(max-width:800px){main::before{display:none}}
 /* theme toggle: datum triangle, filled in dark, outlined in light */
 #theme-toggle .tdat .tri{fill:light-dark(transparent,currentColor);transition:fill .3s var(--ease)}
 :root[data-mode=dark] #theme-toggle .tdat .tri{fill:currentColor}
 :root[data-mode=light] #theme-toggle .tdat .tri{fill:transparent}
 /* ---------- snap to the sheet grid ----------
-   Frame and top bar widths are whole 40px grid cells; JS sets --gx so the grid starts at the frame edge. */
-main{background-position:var(--gx,0px) 0}
+   The top bar is a whole number of 40px grid cells wide; JS sets --gx/--gr so the grid starts and ends at its edges. */
+main{background-position:var(--gx,0px) 0,var(--gr,0px) 0,var(--gx,0px) 0,var(--gx,0px) 0,var(--gx,0px) 0,var(--gx,0px) 0,0 0}
 @media(min-width:801px){
-  main::before,.site-header .wrap{width:calc(min(var(--max),100%) - 2*var(--gut) + 48px);
+  .site-header .wrap{width:calc(min(var(--max),100%) - 2*var(--gut) + 48px);
     width:round(down,calc(min(var(--max),100%) - 2*var(--gut) + 48px),40px);max-width:none;margin-inline:auto}
   .site-header .wrap{background-origin:border-box;background:
     repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10px) left bottom/100% 5px no-repeat border-box,

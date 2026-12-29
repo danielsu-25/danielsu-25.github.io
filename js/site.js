@@ -161,7 +161,7 @@
   update();
 })();
 
-// Sheet grid: start the grid at the frame edge, and drop Experience/Leadership row rules onto grid rows
+// Sheet grid: start the grid at the top bar's left edge, and drop Experience/Leadership row rules onto grid rows
 (() => {
   const main = document.querySelector('main');
   const wrap = document.querySelector('.site-header .wrap');
@@ -172,6 +172,7 @@
     const desk = matchMedia('(min-width:801px)').matches;
     const gx = desk && wrap ? wrap.getBoundingClientRect().left - main.getBoundingClientRect().left : 0;
     main.style.setProperty('--gx', Math.round(gx) + 'px');
+    main.style.setProperty('--gr', Math.round(gx) + (desk && wrap ? Math.round(wrap.getBoundingClientRect().width) : 0) + 'px');
     lists.forEach(ul => {
       ul.style.marginTop = ''; [...ul.children].forEach(li => li.style.paddingBottom = '');
       const top0 = () => main.getBoundingClientRect().top;
