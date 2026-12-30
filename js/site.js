@@ -277,3 +277,18 @@
     img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); } });
   });
 })();
+
+// Project pages: "All projects" hides while scrolling down, returns on scroll up, and always shows at the top and end of the page
+(() => {
+  const btn = document.querySelector('.back-btn');
+  if (!btn) return;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const y = Math.min(Math.max(scrollY, 0), max);   // ignore the rubber-band bounce on phones
+    if (y < 40 || y > max - 40) btn.classList.remove('away');
+    else if (Math.abs(y - last) < 6) return;         // ignore tiny jitters
+    else btn.classList.toggle('away', y > last);
+    last = y;
+  }, { passive: true });
+})();

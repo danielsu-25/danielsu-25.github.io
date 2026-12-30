@@ -928,6 +928,24 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .st span{display:block;font:400 14px/1.45 var(--sans);color:var(--mute)}
 .st .u{color:var(--ink);font-weight:500}
 @container(max-width:400px){.st>div{padding-inline:10px}.st .n{font-size:22px}.st .t{font-size:21px}}
-/* project pages: "All projects" stays at the bottom left while you scroll, then rests above the footer */
-.card-link.back-btn{position:sticky;bottom:max(20px,env(safe-area-inset-bottom));z-index:5;width:fit-content;margin:0 0 var(--s4);background-color:var(--bg)}
-.card-link.back-btn:hover span{transform:translateX(-4px)}
+/* project pages: "All projects" follows at the bottom left. It hides while scrolling down and returns on scroll up (js/site.js).
+   Wide screens: it sits in the empty margin left of the content, shrinking to two lines, then to just the arrow, as the margin narrows. */
+.card-link.back-btn{position:sticky;bottom:max(20px,env(safe-area-inset-bottom));z-index:5;width:fit-content;margin:0 0 var(--s4);background-color:var(--bg);
+  transition:background-size .35s var(--ease),color .3s ease,border-color .3s ease,transform .25s var(--ease),opacity .2s ease}
+.card-link.back-btn .lbl{color:inherit;transform:none}
+.card-link.back-btn:hover span:first-child{transform:translateX(-4px)}
+.card-link.back-btn.away:not(:focus-visible){opacity:0;transform:translateY(16px);pointer-events:none}
+@media(min-width:1280px){
+  .card-link.back-btn{--w:44px;--h:44px;--room:calc((100vw - 16px - var(--max))/2 + var(--gut));box-sizing:border-box;width:var(--w);height:var(--h);padding:0;justify-content:center;
+    margin:calc(-1*var(--h) - 40px) 0 40px calc(-1*var(--w) - min(24px,(var(--room) - var(--w))/2))}
+  .card-link.back-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(min-width:1366px){
+  .card-link.back-btn{--w:84px;--h:76px;flex-direction:column;gap:2px;line-height:1.15;text-align:center}
+  .card-link.back-btn .lbl{position:static;width:min-content;height:auto;overflow:visible;clip-path:none}
+}
+@media(min-width:1500px){
+  .card-link.back-btn{--w:144px;--h:44px;flex-direction:row;gap:6px}
+  .card-link.back-btn .lbl{width:auto;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){.card-link.back-btn{transition:none}.card-link.back-btn.away:not(:focus-visible){transform:none}}
