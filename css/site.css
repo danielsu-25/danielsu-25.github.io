@@ -928,3 +928,6 @@ img.zoomable:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .st span{display:block;font:400 14px/1.45 var(--sans);color:var(--mute)}
 .st .u{color:var(--ink);font-weight:500}
 @container(max-width:400px){.st>div{padding-inline:10px}.st .n{font-size:22px}.st .t{font-size:21px}}
+/* project pages: "All projects" stays at the bottom left while you scroll, then rests above the footer */
+.card-link.back-btn{position:sticky;bottom:max(20px,env(safe-area-inset-bottom));z-index:5;width:fit-content;margin:0 0 var(--s4);background-color:var(--bg)}
+.card-link.back-btn:hover span{transform:translateX(-4px)}
